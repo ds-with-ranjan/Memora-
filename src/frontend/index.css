@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('/assets/fonts/DMSerifDisplay.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/assets/fonts/PlusJakartaSans.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fallback — keep Figtree available if Plus Jakarta Sans fails to load */
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* ── Backgrounds: clean white with a whisper of blue ── */
+    --background: 0.985 0.006 240;
+    --foreground: 0.16 0.04 250;
+
+    /* Cards: pure white */
+    --card: 1 0 0;
+    --card-foreground: 0.16 0.04 250;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.16 0.04 250;
+
+    /* ── Primary: Trustworthy soft medical blue ── */
+    /* oklch(0.52 0.16 240) ≈ #2563EB adjusted for WCAG AA on white */
+    --primary: 0.52 0.16 240;
+    --primary-foreground: 0.99 0 0;
+
+    /* ── Secondary: Very light blue-gray tint ── */
+    --secondary: 0.94 0.02 240;
+    --secondary-foreground: 0.25 0.06 248;
+
+    /* ── Muted: Light cool gray ── */
+    --muted: 0.95 0.015 240;
+    --muted-foreground: 0.50 0.04 248;
+
+    /* ── Accent: Fresh mint-green for success/action ── */
+    --accent: 0.88 0.12 155;
+    --accent-foreground: 0.16 0.06 165;
+
+    /* ── Destructive: Clear warm red ── */
+    --destructive: 0.56 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.90 0.02 240;
+    --input: 0.90 0.02 240;
+    --ring: 0.52 0.16 240;
+
+    /* ── Chart palette: blue-green medical ── */
+    --chart-1: 0.52 0.16 240;
+    --chart-2: 0.66 0.18 155;
+    --chart-3: 0.42 0.12 250;
+    --chart-4: 0.75 0.14 185;
+    --chart-5: 0.82 0.10 220;
+
+    /* ── Sidebar: slightly deeper blue-white ── */
+    --sidebar: 0.97 0.012 240;
+    --sidebar-foreground: 0.18 0.04 250;
+    --sidebar-primary: 0.52 0.16 240;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.93 0.025 240;
+    --sidebar-accent-foreground: 0.22 0.06 248;
+    --sidebar-border: 0.90 0.018 240;
+    --sidebar-ring: 0.52 0.16 240;
+
+    /* ── Custom semantic tokens ── */
+    --success: 0.60 0.17 150;
+    --success-foreground: 0.99 0 0;
+    --warning: 0.70 0.16 60;
+    --warning-foreground: 0.15 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Ensure minimum tap target sizes for elderly accessibility */
+  button, [role="button"] {
+    min-height: 44px;
+  }
+}
